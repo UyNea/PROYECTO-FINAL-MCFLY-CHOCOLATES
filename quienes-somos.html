@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiénes Somos - Chocolates McFly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700;900&family=Permanent+Marker&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA PÁGINA QUIENES SOMOS (THE BREAKFAST CLUB) */
+        .breakfast-club-theme {
+            background-color: #f5f5f5;
+            color: #333;
+            background-image: 
+                linear-gradient(to bottom, rgba(245,245,245,0.9), rgba(245,245,245,0.95)),
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(200,200,200,0.1) 10px, rgba(200,200,200,0.1) 20px);
+        }
+        
+        .breakfast-club-header {
+            background: linear-gradient(to bottom, #4a6fa5, #2c3e50);
+            border-bottom: 5px solid #e74c3c;
+            padding: 50px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .club-title {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 3px 3px 0 #e74c3c;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .club-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            color: #ecf0f1;
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 600;
+        }
+        
+        .quote-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 25px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            border-left: 8px solid #e74c3c;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quote-text {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .quote-author {
+            text-align: right;
+            font-weight: 700;
+            color: #e74c3c;
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.2rem;
+        }
+        
+        .team-section {
+            margin: 60px 0;
+        }
+        
+        .section-title-club {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            position: relative;
+        }
+        
+        .section-title-club::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background-color: #e74c3c;
+        }
+        
+        .founder-profile {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .founder-image {
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+        
+        .founder-image .image-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            border: 5px solid #2c3e50;
+            border-radius: 10px;
+        }
+        
+        .founder-info {
+            padding: 40px 40px 40px 0;
+        }
+        
+        .founder-name {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .founder-role {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            color: #e74c3c;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .founder-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        .mission-section {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin-bottom: 60px;
+        }
+        
+        .mission-title {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 2.5rem;
+            color: #e74c3c;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .mission-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+        
+        .celebrities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .celebrity-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .celebrity-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .celebrity-image {
+            height: 200px;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #95a5a6;
+        }
+        
+        .celebrity-info {
+            padding: 20px;
+        }
+        
+        .celebrity-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .celebrity-role {
+            font-size: 0.9rem;
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .celebrity-quote {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .location-section {
+            margin-bottom: 60px;
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 400px;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #95a5a6;
+            font-size: 1.2rem;
+        }
+        
+        .club-tagline {
+            text-align: center;
+            font-family: 'Permanent Marker', cursive;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin: 40px 0;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            border: 3px dashed #e74c3c;
+        }
+        
+        @media (max-width: 992px) {
+            .founder-profile {
+                grid-template-columns: 1fr;
+            }
+            
+            .founder-info {
+                padding: 30px;
+            }
+            
+            .club-title {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .celebrities-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .club-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title-club {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body class="breakfast-club-theme">
+    <!-- Navegación -->
+    <nav class="nav-80s club-nav">
+        <div class="nav-logo">
+            <img src="imagenes/logo.png" alt="Chocolates McFly Logo" class="logo-img">
+            <h1>CHOCOLATES <span class="logo-highlight">McFLY</span></h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> INICIO</a></li>
+            <li><a href="historia.html"><i class="fas fa-history"></i> HISTORIA</a></li>
+            <li><a href="quienes-somos.html" class="active"><i class="fas fa-users"></i> QUIENES SOMOS</a></li>
+            <li><a href="productos.html"><i class="fas fa-star"></i> PRODUCTOS ESTELARES</a></li>
+            <li><a href="pedidos.html"><i class="fas fa-shopping-cart"></i> PEDIDOS</a></li>
+        </ul>
+        <div class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Encabezado The Breakfast Club -->
+    <header class="breakfast-club-header">
+        <div class="container">
+            <h1 class="club-title">QUIÉNES SOMOS</h1>
+            <p class="club-subtitle">UN CLUB DE SOÑADORES, FRIKIS Y CHOCOLATEROS</p>
+            
+            <div class="quote-box">
+                <p class="quote-text">"Somos un cerebro, un atleta, una chica problemática, una princesa y un criminal... pero cuando nos juntamos, creamos el mejor chocolate de los 80s."</p>
+                <p class="quote-author">- The Breakfast Club</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Fundador -->
+        <section class="team-section">
+            <h2 class="section-title-club">EL CEREBRO DETRÁS DE LA OPERACIÓN</h2>
+            
+            <div class="founder-profile">
+                <div class="founder-image">
+                    
+                        
+                            <img src="img/fundador.jpg" alt="eso" width="500px">
+                        
+                   
+                </div>
+                
+                <div class="founder-info">
+                    <h3 class="founder-name">ANDRÉS FELIPE RESTÁN </h3>
+                    <p class="founder-role">FUNDADOR & CHOCOLATERO EN JEFE</p>
+                    
+                    <p class="founder-description">Estudiante de último grado de la Institución Educativa Diego Echavarría Misas cuando comenzó este viaje. Autoproclamado "friki de los 80s", su habitación está llena de pósters de películas, cassettes y cartuchos de videojuegos.</p>
+                    
+                    <p class="founder-description">"Siempre sentí que había nacido en la década equivocada. Los 80s tenían la mejor música, las mejores películas y, lo más importante, la mejor actitud. Quería capturar esa esencia en algo que la gente pudiera experimentar todos los días: el chocolate."</p>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- Misión -->
+        <section class="mission-section">
+            <h2 class="mission-title">NUESTRA MISIÓN</h2>
+            <p class="mission-text">En Chocolates McFly, no solo vendemos chocolate. Vendemos nostalgia, conexión y una puerta de entrada a la mejor década. Creemos que cada bocado debe ser un viaje en el tiempo, una experiencia que te transporte a cuando la vida era más simple, la música era más auténtica y las películas tenían alma.</p>
+            
+            <p class="mission-text">Nuestra dedicación a la cultura pop de los 80s va más allá de lo superficial. Cada producto está cuidadosamente diseñado para evocar memorias específicas: el primer beso durante una película, la emoción de terminar un videojuego, la sensación de libertad en una bicicleta. Porque el chocolate no es solo un dulce, es una experiencia emocional.</p>
+        </section>
+        
+        <!-- Celebridades -->
+        <section class="team-section">
+            <h2 class="section-title-club">NUESTROS ÍDOLOS & INFLUENCIAS</h2>
+            
+            <div class="celebrities-grid">
+                <!-- Celebridad 1 -->
+                <div class="celebrity-card">
+                    <div class="celebrity-image">
+                        <div class="placeholder-text">
+                            <img src="img/michael.png" alt="" width="209">                        </div>
+                    </div>
+                    <div class="celebrity-info">
+                        <h4 class="celebrity-name">MICHAEL JACKSON</h4>
+                        <p class="celebrity-role">REY DEL POP & INSPIRACIÓN</p>
+                        <p class="celebrity-quote">"Thriller no solo cambió la música, cambió cómo vivimos la cultura pop. Esa mezcla de talento, innovación y espectáculo es lo que aspiramos a lograr con cada chocolate."</p>
+                    </div>
+                </div>
+                
+                <!-- Celebridad 2 -->
+                <div class="celebrity-card">
+                    <div class="celebrity-image">
+                        <div class="placeholder-text">
+                            <img src="img/molly.png" alt="">                        </div>
+                    </div>
+                    <div class="celebrity-info">
+                        <h4 class="celebrity-name">MOLLY RINGWALD</h4>
+                        <p class="celebrity-role">PRINCESA DEL CINE 80s</p>
+                        <p class="celebrity-quote">"Ella encarnaba el espíritu de una generación. Dulce pero fuerte, vulnerable pero decidida. Así son nuestros chocolates: aparentemente simples, pero con carácter."</p>
+                    </div>
+                </div>
+                
+                <!-- Celebridad 3 -->
+                <div class="celebrity-card">
+                    <div class="celebrity-image">
+                        <div class="placeholder-text">
+                            <img src="img/michal j fox.png" alt="m" width="255">                        </div>
+                    </div>
+                    <div class="celebrity-info">
+                        <h4 class="celebrity-name">MICHAEL J. FOX</h4>
+                        <p class="celebrity-role">ACTOR & VIAJERO EN EL TIEMPO</p>
+                        <p class="celebrity-quote">"Representaba al chico común que podía ser extraordinario. Eso es lo que queremos para nuestros clientes: una experiencia común convertida en extraordinaria."</p>
+                    </div>
+                </div>
+                
+                <!-- Celebridad 4 -->
+                <div class="celebrity-card">
+                    <div class="celebrity-image">
+                        <div class="placeholder-text">
+                            <img src="img/winona.png" alt="m" width="200">                        </div>
+                    </div>
+                    <div class="celebrity-info">
+                        <h4 class="celebrity-name">WINONA RYDER</h4>
+                        <p class="celebrity-role">LA CHICA DE BETTLEJUCE</p>
+                        <p class="celebrity-quote">"Winona Laura Horowitz, conocida como Winona Ryder, es una actriz estadounidense.​ Habiendo llamado la atención con papeles más extravagantes en la fase inicial de su carrera, ​ alcanzó fama y éxito de crítica con sus actuaciones más diversas en varios géneros a lo largo de la década de 1980´s. "</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Ubicación -->
+        <section class="location-section">
+            <h2 class="section-title-club">DÓNDE ENCONTRARNOS</h2>
+            <p class="mission-text" style="color: #333; margin-bottom: 30px;">Nuestro local principal está ubicado en el corazón de Medellín, decorado como una cápsula del tiempo que te transporta directamente a 1985. Ven a visitarnos y descubre por qué somos más que una chocolatería: somos un santuario para los amantes de la nostalgia.</p>
+            
+            <div class="map-container">
+                <div class="placeholder-text">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d350.60906556223165!2d-75.60949701876254!3d6.172409659181439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e46822e014a7885%3A0x2d8e9604ee68cb70!2zUGFycXVlIGRlIEl0YWfDvMOt!5e0!3m2!1ses!2sco!4v1766075740347!5m2!1ses!2sco" width="400" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Tagline final -->
+        <div class="club-tagline">
+            <p>NO NOS DEFINAS. SOMOS LO QUE SOMOS. CHOCOLATES RETRO.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>CHOCOLATES <span class="logo-highlight">McFLY</span></h2>
+                <p class="tagline">¡SABOR QUE TRASPASA EL TIEMPO!</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>NAVEGACIÓN</h3>
+                <ul>
+                    <li><a href="index.html">INICIO</a></li>
+                    <li><a href="historia.html">HISTORIA</a></li>
+                    <li><a href="quienes-somos.html">QUIENES SOMOS</a></li>
+                    <li><a href="productos.html">PRODUCTOS ESTELARES</a></li>
+                    <li><a href="pedidos.html">PEDIDOS</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>CONTACTO</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Calle 80s #1985, Medellín</p>
+                <p><i class="fas fa-phone"></i> (604) 198-5198</p>
+                <p><i class="fas fa-envelope"></i> info@chocolatesmcfly.com</p>
+            </div>
+            
+            <div class="footer-social">
+                <h3>SÍGUENOS</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="copyright">© 1985 CHOCOLATES McFLY. Todos los derechos reservados.</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>"Don't you forget about us... or our chocolate!"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

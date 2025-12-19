@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Chocolates McFly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700;900&family=Permanent+Marker&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA PÁGINA PEDIDOS (LOS CAZAFANTASMAS) */
+        .ghostbusters-theme {
+            background-color: #0a0a0a;
+            color: #fff;
+            background-image: 
+                linear-gradient(to bottom, rgba(10,10,10,0.9), rgba(10,10,10,0.95)),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,50 L100,50 M50,0 L50,100" stroke="%23ff0000" stroke-width="0.3" opacity="0.2"/></svg>');
+        }
+        
+        .ghostbusters-header {
+            background: linear-gradient(to bottom, #000, #222);
+            border-bottom: 5px solid #ff0000;
+            padding: 50px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ghostbusters-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path d="M100,20 Q180,50 180,100 Q180,150 100,180 Q20,150 20,100 Q20,50 100,20 Z" fill="none" stroke="%23ff0000" stroke-width="2" opacity="0.1"/></svg>');
+            background-size: 200px;
+            opacity: 0.3;
+        }
+        
+        .gb-title {
+            font-family: 'Bangers', cursive;
+            font-size: 4rem;
+            color: #fff;
+            letter-spacing: 3px;
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #ff0000,
+                0 0 30px #ff0000;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .gb-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            color: #ffcc00;
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-container {
+            max-width: 300px;
+            margin: 30px auto;
+            position: relative;
+        }
+        
+        .gb-logo {
+            width: 100%;
+            filter: drop-shadow(0 0 10px #ff0000);
+        }
+        
+        .order-section {
+            margin: 60px 0;
+        }
+        
+        .section-title-gb {
+            font-family: 'Bangers', cursive;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ffcc00;
+            position: relative;
+            letter-spacing: 2px;
+        }
+        
+        .section-title-gb::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background-color: #ff0000;
+        }
+        
+        .order-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        @media (max-width: 992px) {
+            .order-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .contact-info {
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            border: 3px solid #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+        
+        .contact-info h3 {
+            color: #ffcc00;
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .contact-icon {
+            background-color: #ff0000;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h4 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+        }
+        
+        .contact-details p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        .social-media {
+            margin-top: 40px;
+        }
+        
+        .social-media h4 {
+            color: #ffcc00;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .social-icons-gb {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .social-icons-gb a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 0, 0, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            border: 2px solid #ff0000;
+        }
+        
+        .social-icons-gb a:hover {
+            background-color: #ff0000;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+        }
+        
+        .order-form {
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            border: 3px solid #ffcc00;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+        }
+        
+        .order-form h3 {
+            color: #ffcc00;
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #fff;
+            margin-bottom: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 2px solid #555;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ff0000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 20px;
+        }
+        
+        .submit-btn {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 8px;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #cc0000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .info-card {
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            border-top: 5px solid #ff0000;
+        }
+        
+        .info-card h3 {
+            color: #ffcc00;
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .info-card p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .info-card ul {
+            padding-left: 20px;
+            color: #ccc;
+        }
+        
+        .info-card li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .trademark {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-top: 40px;
+            border: 2px dashed #ffcc00;
+        }
+        
+        .trademark h3 {
+            color: #ffcc00;
+            font-family: 'Bangers', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .trademark p {
+            color: #fff;
+            font-size: 1.2rem;
+        }
+        
+        .copyright-1985 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ff0000;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .gb-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title-gb {
+                font-size: 2.2rem;
+            }
+            
+            .contact-info, .order-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body class="ghostbusters-theme">
+    <!-- Navegación -->
+    <nav class="nav-80s gb-nav">
+        <div class="nav-logo">
+            <img src="imagenes/logo.png" alt="Chocolates McFly Logo" class="logo-img">
+            <h1>CHOCOLATES <span class="logo-highlight">McFLY</span></h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> INICIO</a></li>
+            <li><a href="historia.html"><i class="fas fa-history"></i> HISTORIA</a></li>
+            <li><a href="quienes-somos.html"><i class="fas fa-users"></i> QUIENES SOMOS</a></li>
+            <li><a href="productos.html"><i class="fas fa-star"></i> PRODUCTOS ESTELARES</a></li>
+            <li><a href="pedidos.html" class="active"><i class="fas fa-shopping-cart"></i> PEDIDOS</a></li>
+        </ul>
+        <div class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Encabezado Los Cazafantasmas -->
+    <header class="ghostbusters-header">
+        <div class="container">
+            <h1 class="gb-title">¿QUIÉN VA A LLAMAR?</h1>
+            <p class="gb-subtitle">CONTACTA A LOS CAZADULCES PARA PEDIDOS, EVENTOS Y SUCURSALES</p>
+            
+            <div class="logo-container">
+                <!-- Logo de Los Cazafantasmas estilizado -->
+                <svg class="gb-logo" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ghostGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff0000;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ffcc00;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50,50 Q150,10 250,50 Q280,80 250,110 Q150,150 50,110 Q20,80 50,50 Z" 
+                          fill="url(#ghostGradient)" stroke="#fff" stroke-width="3"/>
+                    <circle cx="110" cy="70" r="15" fill="#fff"/>
+                    <circle cx="190" cy="70" r="15" fill="#fff"/>
+                    <path d="M120,100 Q150,120 180,100" stroke="#fff" stroke-width="5" fill="none"/>
+                    <text x="150" y="130" text-anchor="middle" fill="#fff" font-family="Arial Black" font-size="20">CHOCOLATES McFLY</text>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Información de contacto y formulario -->
+        <section class="order-section">
+            <h2 class="section-title-gb">CONTACTO Y PEDIDOS</h2>
+            
+            <div class="order-container">
+                <!-- Información de contacto -->
+                <div class="contact-info">
+                    <h3>INFORMACIÓN DE CONTACTO</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>DIRECCIÓN</h4>
+                            <p>Calle 80s #1985, Barrio Poblado<br>Medellín, Colombia</p>
+                            <p><em>Esquina con la Avenida Retro, frente al videoclub "Blockbuster"</em></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>TELÉFONO FIJO</h4>
+                            <p>(604) 198-5198</p>
+                            <p><em>Línea directa a nuestra central de pedidos. ¡Contesta rápido, Slimer!</em></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>HORARIOS DE ATENCIÓN</h4>
+                            <p>Lunes a Viernes: 9:00 AM - 8:00 PM<br>Sábados: 10:00 AM - 9:00 PM<br>Domingos: 11:00 AM - 6:00 PM</p>
+                            <p><em>Cerramos en Halloween y el Día del Fantasma (29 de junio)</em></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>CORREO ELECTRÓNICO</h4>
+                            <p>pedidos@chocolatesmcfly.com</p>
+                            <p>info@chocolatesmcfly.com</p>
+                            <p><em>Respondemos en menos de 24 horas, más rápido que un fantasma clase 5</em></p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-media">
+                        <h4>SÍGUENOS EN LAS REDES</h4>
+                        <div class="social-icons-gb">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulario de pedido -->
+                <div class="order-form">
+                    <h3>FORMULARIO DE PEDIDO</h3>
+                    
+                    <form id="pedidoForm">
+                        <div class="form-group">
+                            <label for="nombre">NOMBRE COMPLETO *</label>
+                            <input type="text" id="nombre" class="form-control" required placeholder="Ej: Peter Venkman">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">CORREO ELECTRÓNICO *</label>
+                            <input type="email" id="email" class="form-control" required placeholder="ejemplo@correo.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefono">TELÉFONO *</label>
+                            <input type="tel" id="telefono" class="form-control" required placeholder="+57 300 123 4567">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="producto">PRODUCTO A PEDIR *</label>
+                            <select id="producto" class="form-control form-select" required>
+                                <option value="" disabled selected>Selecciona un producto</option>
+                                <option value="delorean">Delorean DMC-12 - $18.500</option>
+                                <option value="et">E.T. Dedo Luminoso - $22.000</option>
+                                <option value="ghostbusters">Proton Pack Buster - $16.800</option>
+                                <option value="terminator">T-800 Skull - $25.500</option>
+                                <option value="stranger">Upside Down Waffle - $14.900</option>
+                                <option value="jackson">Moonwalker Glove - $28.000</option>
+                                <option value="combo1">Combo 80s (3 productos) - $55.000</option>
+                                <option value="combo2">Combo Fantasma (5 productos) - $85.000</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cantidad">CANTIDAD *</label>
+                            <input type="number" id="cantidad" class="form-control" min="1" max="20" value="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensaje">MENSAJE ADICIONAL</label>
+                            <textarea id="mensaje" class="form-control" rows="4" placeholder="Instrucciones especiales, dedicación, alergias, etc."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-ghost"></i> ¡PEDIR AHORA!
+                        </button>
+                        
+                        <p style="color: #ccc; font-size: 0.9rem; margin-top: 15px; text-align: center;">
+                            * Los campos marcados con asterisco son obligatorios. Te contactaremos para confirmar disponibilidad y método de pago.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Información adicional -->
+        <section class="order-section">
+            <h2 class="section-title-gb">INFORMACIÓN ADICIONAL</h2>
+            
+            <div class="info-section">
+                <div class="info-card">
+                    <h3>MÉTODOS DE PAGO</h3>
+                    <p>Aceptamos todas las formas de pago, incluso ectoplasma (solo clase 3 o superior).</p>
+                    <ul>
+                        <li>Efectivo (pesos colombianos)</li>
+                        <li>Tarjetas débito y crédito</li>
+                        <li>Transferencias bancarias</li>
+                        <li>Pago contra entrega (solo Medellín)</li>
+                        <li>Trueque por artículos retro 80s (evaluamos)</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>ENTREGA A DOMICILIO</h3>
+                    <p>Nuestro servicio de entrega es más rápido que un fantasma en la biblioteca de Nueva York.</p>
+                    <ul>
+                        <li>Medellín: 24-48 horas</li>
+                        <li>Área metropolitana: 2-3 días</li>
+                        <li>Otras ciudades: 3-5 días hábiles</li>
+                        <li>Envío internacional: Consultar</li>
+                        <li>Entrega express disponible (+$5.000)</li>
+                    </ul>
+                    <p><em>Los pedidos se envían en empaques especiales que protegen contra actividad paranormal.</em></p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>EVENTOS ESPECIALES</h3>
+                    <p>¿Tienes una fiesta temática de los 80s? ¡Somos tu mejor opción!</p>
+                    <ul>
+                        <li>Chocolates personalizados con logos o mensajes</li>
+                        <li>Mesas de dulces temáticas</li>
+                        <li>Actividades interactivas con videojuegos retro</li>
+                        <li>Servicio de catering con staff vestido de los 80s</li>
+                        <li>Descuentos para eventos en colegios</li>
+                    </ul>
+                    <p><em>Hemos servido en cumpleaños, graduaciones, matrimonios y hasta en una convención de Back to the Future.</em></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Marca registrada -->
+        <div class="trademark">
+            <h3>MARCA REGISTRADA</h3>
+            <p>Chocolates McFly es una marca registrada desde 1985, protegida por las leyes del espacio-tiempo y los derechos de autor de la cultura pop ochentera.</p>
+            <p class="copyright-1985">© 1985 CHOCOLATES McFLY. TODOS LOS DERECHOS RESERVADOS.</p>
+            <p style="color: #ffcc00; margin-top: 15px; font-size: 1.1rem;">
+                <i class="fas fa-ghost"></i> Si ves un producto McFly no autorizado, podría ser una manifestación ectoplásmica. Contáctanos de inmediato.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>CHOCOLATES <span class="logo-highlight">McFLY</span></h2>
+                <p class="tagline">¡SABOR QUE TRASPASA EL TIEMPO!</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>NAVEGACIÓN</h3>
+                <ul>
+                    <li><a href="index.html">INICIO</a></li>
+                    <li><a href="historia.html">HISTORIA</a></li>
+                    <li><a href="quienes-somos.html">QUIENES SOMOS</a></li>
+                    <li><a href="productos.html">PRODUCTOS ESTELARES</a></li>
+                    <li><a href="pedidos.html">PEDIDOS</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>CONTACTO</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Calle 80s #1985, Medellín</p>
+                <p><i class="fas fa-phone"></i> (604) 198-5198</p>
+                <p><i class="fas fa-envelope"></i> info@chocolatesmcfly.com</p>
+            </div>
+            
+            <div class="footer-social">
+                <h3>SÍGUENOS</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="copyright">© 1985 CHOCOLATES McFLY. Todos los derechos reservados.</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>"Who you gonna call? CHOCOLATE BUSTERS!"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Formulario de pedido
+        document.addEventListener('DOMContentLoaded', function() {
+            const pedidoForm = document.getElementById('pedidoForm');
+            
+            if (pedidoForm) {
+                pedidoForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Obtener valores del formulario
+                    const nombre = document.getElementById('nombre').value;
+                    const producto = document.getElementById('producto').value;
+                    const cantidad = document.getElementById('cantidad').value;
+                    
+                    // Crear mensaje de confirmación
+                    const productosNombres = {
+                        'delorean': 'Delorean DMC-12',
+                        'et': 'E.T. Dedo Luminoso',
+                        'ghostbusters': 'Proton Pack Buster',
+                        'terminator': 'T-800 Skull',
+                        'stranger': 'Upside Down Waffle',
+                        'jackson': 'Moonwalker Glove',
+                        'combo1': 'Combo 80s (3 productos)',
+                        'combo2': 'Combo Fantasma (5 productos)'
+                    };
+                    
+                    const productoNombre = productosNombres[producto] || producto;
+                    
+                    // Efecto visual de confirmación
+                    const submitBtn = pedidoForm.querySelector('.submit-btn');
+                    const originalText = submitBtn.innerHTML;
+                    
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> ¡PEDIDO ENVIADO!';
+                    submitBtn.style.backgroundColor = '#39ff14';
+                    submitBtn.style.color = '#000';
+                    
+                    // Mostrar alerta
+                    setTimeout(() => {
+                        alert(`¡Gracias ${nombre}!\n\nTu pedido de ${cantidad} ${productoNombre}(s) ha sido recibido.\n\nTe contactaremos en menos de 24 horas para confirmar disponibilidad y método de pago.\n\n¡Que tengas un día fantasmagóricamente delicioso!`);
+                        
+                        // Restaurar botón
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.style.backgroundColor = '';
+                        submitBtn.style.color = '';
+                        
+                        // Reiniciar formulario
+                        pedidoForm.reset();
+                    }, 800);
+                });
+            }
+            
+            // Efecto de proton pack al pasar sobre elementos del formulario
+            const formControls = document.querySelectorAll('.form-control');
+            formControls.forEach(control => {
+                control.addEventListener('focus', function() {
+                    this.style.boxShadow = '0 0 15px #ff0000';
+                    this.style.borderColor = '#ff0000';
+                    
+                    // Efecto de sonido (simulado)
+                    const audio = new Audio();
+                    audio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ';
+                    audio.volume = 0.05;
+                    audio.play().catch(e => console.log("Audio no disponible"));
+                });
+                
+                control.addEventListener('blur', function() {
+                    this.style.boxShadow = '';
+                    this.style.borderColor = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia - Chocolates McFly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700;900&family=Permanent+Marker&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA PÁGINA HISTORIA (TERMINATOR) */
+        .terminator-theme {
+            background-color: #000;
+            color: #fff;
+            background-image: 
+                linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.95)),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23111" stroke-width="0.5"/></svg>');
+        }
+        
+        .terminator-header {
+            background: linear-gradient(to bottom, #222, #000);
+            border-bottom: 3px solid #c00;
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .terminator-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 30% 20%, rgba(200,0,0,0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(200,0,0,0.2) 0%, transparent 50%);
+        }
+        
+        .terminator-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #f00,
+                0 0 30px #f00;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .terminator-subtitle {
+            font-family: 'Orbitron', sans-serif;
+            color: #ccc;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .date-warning {
+            background-color: rgba(200, 0, 0, 0.2);
+            border: 2px solid #c00;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .date-warning h3 {
+            color: #f00;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .date-warning p {
+            color: #ccc;
+            line-height: 1.7;
+        }
+        
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #c00;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px #f00;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+        
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            padding: 30px;
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 10px;
+            border: 2px solid #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 40px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 40px;
+        }
+        
+        .timeline-year {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100px;
+            height: 100px;
+            background-color: #000;
+            border: 4px solid #c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 10px #fff;
+            box-shadow: 0 0 20px #f00;
+            z-index: 10;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: -50px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -50px;
+        }
+        
+        .timeline-content h3 {
+            color: #c00;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+        }
+        
+        .timeline-image {
+            margin: 20px 0;
+            min-height: 200px;
+            background-color: #222;
+            border: 2px solid #444;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .timeline-image i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .skynet-notice {
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 3px solid #c00;
+            padding: 30px;
+            text-align: center;
+            max-width: 800px;
+            margin: 60px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skynet-notice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, transparent 30%, rgba(200,0,0,0.1) 50%, transparent 70%);
+            animation: scanline 3s linear infinite;
+        }
+        
+        @keyframes scanline {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .skynet-notice h3 {
+            color: #f00;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .skynet-notice p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: row !important;
+                margin-left: 60px;
+            }
+            
+            .timeline-year {
+                left: -80px !important;
+                right: auto !important;
+                width: 80px;
+                height: 80px;
+                font-size: 1.5rem;
+            }
+            
+            .timeline-content {
+                margin: 0 !important;
+            }
+            
+            .terminator-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="terminator-theme">
+    <!-- Navegación -->
+    <nav class="nav-80s terminator-nav">
+        <div class="nav-logo">
+            <img src="imagenes/logo.png" alt="Chocolates McFly Logo" class="logo-img">
+            <h1>CHOCOLATES <span class="logo-highlight">McFLY</span></h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> INICIO</a></li>
+            <li><a href="historia.html" class="active"><i class="fas fa-history"></i> HISTORIA</a></li>
+            <li><a href="quienes-somos.html"><i class="fas fa-users"></i> QUIENES SOMOS</a></li>
+            <li><a href="productos.html"><i class="fas fa-star"></i> PRODUCTOS ESTELARES</a></li>
+            <li><a href="pedidos.html"><i class="fas fa-shopping-cart"></i> PEDIDOS</a></li>
+        </ul>
+        <div class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Encabezado Terminator -->
+    <header class="terminator-header">
+        <div class="container">
+            <h1 class="terminator-title">HISTORIA DE CHOCOLATES McFLY</h1>
+            <p class="terminator-subtitle">NUESTRO ORIGEN ES UNA PARADOJA TEMPORAL. FUE DESTINADO A OCURRIR.</p>
+            
+            <div class="date-warning">
+                <h3><i class="fas fa-exclamation-triangle"></i> ADVERTENCIA TEMPORAL</h3>
+                <p>Las siguientes fechas han sido intercambiadas con eventos del siglo XX para proteger la línea temporal. Cualquier similitud con eventos históricos reales es parte de una paradoja espacio-temporal calculada por Skynet Chocolate Systems.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Línea de tiempo -->
+        <section class="timeline">
+            <!-- Año 1984 -->
+            <div class="timeline-item">
+                <div class="timeline-year">1984</div>
+                <div class="timeline-content">
+                    <h3>EL ORIGEN: UNA IDEA EN UN AULA DE CLASES</h3>
+                    <p>En Medellín, un joven estudiante de la Institución Educativa Diego Echavarría Misas llamado Andrés Felipe Restán se topó con una ida, tras comprarle un chocolate a una compañera que no los hacía tan bien, haciendo que el comenzara a experimentar con fórmulas de chocolate después de clases. Influenciado por las películas de ciencia ficción que veía en VHS, intentaba crear un chocolate que "transportara a otra época".</p>
+                    
+                    <div class="timeline-image">
+                        <div class="placeholder-text">
+                            <img src="img/salon.jpg" alt="salon" width="950">
+                        </div>
+                    </div>
+                    
+                    <p>La primera receta fue un desastre: una mezcla de cacao, azúcar y esencia de naranja que terminó explotando en el microondas. Pero de las cenizas de ese primer intento nació la determinación de crear algo extraordinario.</p>
+                </div>
+            </div>
+            
+            <!-- Año 1985 -->
+            <div class="timeline-item">
+                <div class="timeline-year">1985</div>
+                <div class="timeline-content">
+                    <h3>VENTAS CLANDESTINAS EN EL COLEGIO</h3>
+                    <p>Con una fórmula mejorada, Andrés comenzó a vender sus chocolates de forma clandestina en la Institución Educativa Diego Echavarría Misas. Los llamaba "Chocolates McFly" en honor a su personaje favorito de "Volver al Futuro".</p>
+                    
+                    <div class="timeline-image">
+                        <div class="placeholder-text">
+                            <img src="img/venta.jpg" alt="venta" width="900">
+</body>
+</html>
+                        </div>
+                    </div>
+                    
+                    <p>Las ventas se realizaban entre clases, escondiendo los chocolates en mochilas y intercambiándolos por dinero. Los profesores hacían la vista gorda porque el chocolate era realmente bueno. En un mes, Andrés estaba vendiendo 50 barras diarias.</p>
+                </div>
+            </div>
+            
+            <!-- Año 1986 -->
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-content">
+                    <h3>EXPANSIÓN Y PRIMER LOCAL</h3>
+                    <p>Las ganancias de las ventas escolares permitieron alquilar un pequeño local cerca del colegio. Con ayuda de amigos, pintaron el local con colores neón y decoración inspirada en películas de los 80s. El primer día vendieron todo el stock en 3 horas.</p>
+                    
+                    <div class="timeline-image">
+                        <div class="placeholder-text">
+                            <img src="img/grupo.jpg" alt="">
+                                                    </div>   
+                    </div>
+                    
+                    <p>La fama se extendió por el barrio. Padres de familia venían específicamente a comprar los "chocolates del niño del colegio". Andrés contrató a varios compañeros de clase para ayudarle con la producción y las ventas.</p>
+                </div>
+            </div>
+        
+        
+        <!-- Nota Skynet -->
+        <section class="skynet-notice">
+            <h3>SKYNET CHOCOLATE SYSTEMS</h3>
+            <p>En 1997, Skynet Chocolate Systems se hizo con el control de la producción de Chocolates McFly. Lo que empezó como un pequeño emprendimiento escolar ahora es una máquina imparable de producción de dulzura retro. Nuestros sistemas automatizados garantizan que cada chocolate sea perfecto, pero nuestro corazón sigue siendo el de aquel garage en 1984.</p>
+            <p><strong>SKYNET ESTÁ AHORA ACTIVO. LOS CHOCOLATES SERÁN PRODUCIDOS.</strong></p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>CHOCOLATES <span class="logo-highlight">McFLY</span></h2>
+                <p class="tagline">¡SABOR QUE TRASPASA EL TIEMPO!</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>NAVEGACIÓN</h3>
+                <ul>
+                    <li><a href="index.html">INICIO</a></li>
+                    <li><a href="historia.html">HISTORIA</a></li>
+                    <li><a href="quienes-somos.html">QUIENES SOMOS</a></li>
+                    <li><a href="productos.html">PRODUCTOS ESTELARES</a></li>
+                    <li><a href="pedidos.html">PEDIDOS</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>CONTACTO</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Calle 80s #1985, Medellín</p>
+                <p><i class="fas fa-phone"></i> (604) 198-5198</p>
+                <p><i class="fas fa-envelope"></i> info@chocolatesmcfly.com</p>
+            </div>
+            
+            <div class="footer-social">
+                <h3>SÍGUENOS</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="copyright">© 1985/2025 CHOCOLATES McFLY. Todos los derechos reservados.</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>"I'll be back... for more chocolate!"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

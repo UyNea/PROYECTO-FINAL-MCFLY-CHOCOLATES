@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos Estelares - Chocolates McFly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700;900&family=Permanent+Marker&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA PÁGINA PRODUCTOS (E.T.) */
+        .et-theme {
+            background-color: #0a0a2a;
+            color: #fff;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 100, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(100, 0, 255, 0.1) 0%, transparent 40%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="white" opacity="0.5"/><circle cx="20" cy="30" r="0.8" fill="white" opacity="0.3"/><circle cx="80" cy="40" r="0.6" fill="white" opacity="0.4"/><circle cx="40" cy="80" r="0.9" fill="white" opacity="0.3"/></svg>');
+        }
+        
+        .et-header {
+            background: linear-gradient(to bottom, #000428, #004e92);
+            border-bottom: 3px solid #39ff14;
+            padding: 50px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .et-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20" viewBox="0 0 100 20"><path d="M0,10 Q25,5 50,10 T100,10" stroke="%2300ffff" stroke-width="0.5" fill="none"/><path d="M0,15 Q25,10 50,15 T100,15" stroke="%2300ffff" stroke-width="0.3" fill="none"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .et-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #004e92;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .et-subtitle {
+            font-family: 'Orbitron', sans-serif;
+            color: #39ff14;
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .bike-scene {
+            max-width: 800px;
+            margin: 40px auto;
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 15px;
+            background: linear-gradient(to bottom, #000, #001122);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .moon {
+            width: 200px;
+            height: 200px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            position: absolute;
+            right: 50px;
+            top: 50px;
+            box-shadow: 
+                0 0 50px #fff,
+                inset 0 0 50px #ccc;
+        }
+        
+        .bike-silhouette {
+            width: 300px;
+            height: 200px;
+            position: absolute;
+            left: 100px;
+            bottom: 50px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><path d="M10,50 L20,30 L40,20 L60,20 L70,30 L80,50 L70,55 L60,55 L50,45 L40,45 L30,55 L20,55 Z" fill="%23333"/><circle cx="25" cy="55" r="8" fill="%23000"/><circle cx="65" cy="55" r="8" fill="%23000"/><path d="M30,30 L40,15" stroke="%23333" stroke-width="3"/><path d="M60,30 L70,15" stroke="%23333" stroke-width="3"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 10px #00ffff);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .products-section {
+            margin: 60px 0;
+        }
+        
+        .section-title-et {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #39ff14;
+            position: relative;
+        }
+        
+        .section-title-et::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #00ffff, transparent);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        @media (max-width: 600px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .product-card {
+            background-color: rgba(0, 20, 40, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.3);
+            border-color: #39ff14;
+        }
+        
+        .product-image {
+            flex: 1;
+            min-height: 250px;
+            background-color: #001122;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 2px solid #00ffff;
+        }
+        
+        .product-image .image-placeholder {
+            width: 90%;
+            height: 90%;
+            border: 2px dashed #00ffff;
+        }
+        
+        .product-info {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #00ffff;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+        
+        .product-tag {
+            display: inline-block;
+            background-color: rgba(57, 255, 20, 0.2);
+            color: #39ff14;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+        
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #ccc;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+        
+        .product-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #39ff14;
+            text-align: right;
+            margin-top: auto;
+        }
+        
+        .product-price span {
+            font-size: 1rem;
+            color: #00ffff;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .finger-glow {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #39ff14;
+            pointer-events: none;
+            box-shadow: 0 0 20px #39ff14;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .special-effects {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px;
+            background-color: rgba(0, 20, 40, 0.5);
+            border-radius: 15px;
+            border: 2px solid #39ff14;
+        }
+        
+        .special-effects h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ffff;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+        
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .effect-card {
+            background-color: rgba(0, 40, 80, 0.7);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #00ffff;
+        }
+        
+        .effect-card h4 {
+            color: #39ff14;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .effect-card p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .et-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title-et {
+                font-size: 2.2rem;
+            }
+            
+            .bike-scene {
+                height: 200px;
+            }
+            
+            .moon {
+                width: 100px;
+                height: 100px;
+                right: 20px;
+                top: 20px;
+            }
+            
+            .bike-silhouette {
+                width: 200px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="et-theme">
+    <!-- Navegación -->
+    <nav class="nav-80s et-nav">
+        <div class="nav-logo">
+            <img src="imagenes/logo.png" alt="Chocolates McFly Logo" class="logo-img">
+            <h1>CHOCOLATES <span class="logo-highlight">McFLY</span></h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> INICIO</a></li>
+            <li><a href="historia.html"><i class="fas fa-history"></i> HISTORIA</a></li>
+            <li><a href="quienes-somos.html"><i class="fas fa-users"></i> QUIENES SOMOS</a></li>
+            <li><a href="productos.html" class="active"><i class="fas fa-star"></i> PRODUCTOS ESTELARES</a></li>
+            <li><a href="pedidos.html"><i class="fas fa-shopping-cart"></i> PEDIDOS</a></li>
+        </ul>
+        <div class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Encabezado E.T. -->
+    <header class="et-header">
+        <div class="container">
+            <h1 class="et-title">PRODUCTOS ESTELARES</h1>
+            <p class="et-subtitle">UNA COLECCIÓN CELESTIAL DE SABORES QUE TE LLEVARÁN A CASA</p>
+            
+           <img src="img/E.T.jpg" alt="extraterrestre" width="1000px" height="600">
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Productos -->
+        <section class="products-section">
+            <h2 class="section-title-et">NUESTRAS CREACIONES ESPACIALES</h2>
+            
+            <div class="product-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <img src="img/fresa.png" alt="et" width="200" alt="300">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">DELOREAN DMC-12</h3>
+                        <span class="product-tag">EDICIÓN LIMITADA</span>
+                        <p class="product-description">Inspirada en la máquina del tiempo más icónica del cine. Esta barra de chocolate negro 70% cacao tiene forma de Delorean y está rellena de caramelo salado que simula el "plutonio" que necesitaba para viajar en el tiempo. Incluye detalles en chocolate blanco que recrean las puertas de ala de gaviota.</p>
+                        <div class="product-price">$18.500 <span>Por unidad (80g)</span></div>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <img src="img/maní.png" alt="et" width="200" alt="300">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">E.T. DEDO LUMINOSO</h3>
+                        <span class="product-tag">CON RELLENO SORPRESA</span>
+                        <p class="product-description">Figura comestible de E.T. elaborada en chocolate con leche. Su dedo está bañado en chocolate blanco con polvo luminiscente (comestible y seguro). Al abrirlo, encontrarás un centro de ganache de Reese's Pieces, el dulce favorito del extraterrestre. ¡Incluye un mensaje secreto en código E.T.!</p>
+                        <div class="product-price">$22.000 <span>Figura de 100g</span></div>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <img src="img/arequipe.png" alt="et" width="200" alt="300">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">PROTON PACK BUSTER</h3>
+                        <span class="product-tag">SABOR FANTASMAL</span>
+                        <p class="product-description">Barra de chocolate semi-amargo con forma del logo de Los Cazafantasmas. Contiene una combinación explosiva de chocolate negro, trozos de galleta Oreo (fantasmas) y un toque de chili que simula la descarga del proton pack. El empaque se ilumina en la oscuridad. ¡No cruces los rayos!</p>
+                        <div class="product-price">$16.800 <span>Por unidad (75g)</span></div>
+                    </div>
+                </div>
+                
+                <!-- Producto 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <img src="img/cream.png" alt="et" width="200" alt="300">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">T-800 SKULL</h3>
+                        <span class="product-tag">DURAdero COMO EL ACERO</span>
+                        <p class="product-description">Cráneo de Terminator elaborado en chocolate oscuro 85% cacao, bañado en chocolate plateado comestible que simula el endoesqueleto cromado. En su interior esconde un relleno líquido de licor de café que representa el "chip" de la CPU. Incluye certificado de autenticidad con huella de Arnold.</p>
+                        <div class="product-price">$25.500 <span>Pieza única 120g</span></div>
+                    </div>
+                </div>
+                
+                <!-- Producto 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <img src="img/chocolate.jpg" alt="et" width="300" alt="500">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">UPSIDE DOWN WAFFLE</h3>
+                        <span class="product-tag">SABOR DIMENSIONAL</span>
+                        <p class="product-description">Recreación comestible de los waffles Eggo de Eleven, pero con un giro: una mitad es de chocolate blanco con trozos de waffle, la otra mitad es de chocolate negro con sal de ahumado que simula el Mundo del Revés. Al unirlas, creas un sabor interdimensional. ¡Cuidado con el Demogorgon!</p>
+                        <div class="product-price">$14.900 <span>Par de mitades 90g</span></div>
+                    </div>
+                </div>
+                
+                <!-- Producto 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <img src="img/maní.png" alt="et" width="200" alt="300">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">MOONWALKER GLOVE</h3>
+                        <span class="product-tag">EDICIÓN THRILLER</span>
+                        <p class="product-description">Guante de chocolate blanco bañado en polvo plateado comestible, relleno de mousse de chocolate negro y caramelo. Incluye una pequeña figura de chocolate de Michael Jackson en su pose icónica. El empaque reproduce "Thriller" al abrirlo (chip de sonido). ¡Esmooth criminalmente delicioso!</p>
+                        <div class="product-price">$28.000 <span>Set completo 150g</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Efectos especiales -->
+        <section class="special-effects">
+            <h3>EFECTOS ESPECIALES INCLUIDOS</h3>
+            <p>Cada producto McFly viene con efectos especiales que elevan la experiencia chocolatera a otro nivel:</p>
+            
+            <div class="effects-grid">
+                <div class="effect-card">
+                    <h4><i class="fas fa-qrcode"></i> CÓDIGOS QR SECRETOS</h4>
+                    <p>Cada chocolate incluye un código QR que te lleva a playlists temáticas, escenas de películas o contenido exclusivo sobre su inspiración.</p>
+                </div>
+                
+                <div class="effect-card">
+                    <h4><i class="fas fa-lightbulb"></i> EMPAQUES LUMINISCENTES</h4>
+                    <p>Algunos empaques se cargan con luz y brillan en la oscuridad, revelando mensajes secretos o diseños ocultos.</p>
+                </div>
+                
+                <div class="effect-card">
+                    <h4><i class="fas fa-gift"></i> SORPRESAS INTERACTIVAS</h4>
+                    <p>Figuras desarmables, chocolates dentro de chocolates, y mensajes ocultos que descubrirás al disfrutar tu dulce.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>CHOCOLATES <span class="logo-highlight">McFLY</span></h2>
+                <p class="tagline">¡SABOR QUE TRASPASA EL TIEMPO!</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>NAVEGACIÓN</h3>
+                <ul>
+                    <li><a href="index.html">INICIO</a></li>
+                    <li><a href="historia.html">HISTORIA</a></li>
+                    <li><a href="quienes-somos.html">QUIENES SOMOS</a></li>
+                    <li><a href="productos.html">PRODUCTOS ESTELARES</a></li>
+                    <li><a href="pedidos.html">PEDIDOS</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>CONTACTO</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Calle 80s #1985, Medellín</p>
+                <p><i class="fas fa-phone"></i> (604) 198-5198</p>
+                <p><i class="fas fa-envelope"></i> info@chocolatesmcfly.com</p>
+            </div>
+            
+            <div class="footer-social">
+                <h3>SÍGUENOS</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="copyright">© 1985 CHOCOLATES McFLY. Todos los derechos reservados.</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>"E.T. chocolate home... to the 80s!"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Efecto de dedo luminoso (E.T.)
+        document.addEventListener('DOMContentLoaded', function() {
+            const fingerGlow = document.createElement('div');
+            fingerGlow.className = 'finger-glow';
+            document.body.appendChild(fingerGlow);
+            
+            document.addEventListener('mousemove', function(e) {
+                fingerGlow.style.left = e.pageX + 'px';
+                fingerGlow.style.top = e.pageY + 'px';
+                fingerGlow.style.opacity = '0.7';
+            });
+            
+            document.addEventListener('mouseleave', function() {
+                fingerGlow.style.opacity = '0';
+            });
+            
+            // Efecto al pasar sobre productos
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    fingerGlow.style.backgroundColor = '#00ffff';
+                    fingerGlow.style.boxShadow = '0 0 30px #00ffff';
+                    fingerGlow.style.width = '30px';
+                    fingerGlow.style.height = '30px';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    fingerGlow.style.backgroundColor = '#39ff14';
+                    fingerGlow.style.boxShadow = '0 0 20px #39ff14';
+                    fingerGlow.style.width = '20px';
+                    fingerGlow.style.height = '20px';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
